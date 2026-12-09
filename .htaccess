@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    Options -Indexes
+
+    # Ausnahmeregel: Liegt die Datei in /public/ UND existiert sie?
+    # Dann übernimmt Apache direkt (kein PHP nötig).
+    RewriteCond %{REQUEST_URI} ^/public/
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Standardregel: Alles andere geht an deinen PHP-Router.
+    RewriteRule ^ index.php [L]
+</IfModule>
